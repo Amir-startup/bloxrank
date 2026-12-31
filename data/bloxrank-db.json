@@ -39,17 +39,5 @@
   ],
   "matches": [],
   "history": [],
-  "queue": [
-    {
-      "userId": "65a2840d-e418-4964-b4e6-f88ea26fc0b7",
-      "robloxId": 11728492034,
-      "username": "asdeath15",
-      "avatarUrl": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3E8F1FC2D91D6C053D662DC9AE67D540-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "brRating": 1000,
-      "hasPrivateServer": false,
-      "mode": "5v5_ranked",
-      "region": "EU-East",
-      "joinedAt": "2026-12-31T10:02:17.157Z"
-    }
-  ]
+  "queue": []
 }

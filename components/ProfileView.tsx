@@ -97,7 +97,7 @@ export function ProfileView({ user, history, onUserUpdated }: ProfileViewProps) 
   return (
     <div className="space-y-6 animate-smooth-in">
       {/* Header Card */}
-      <div className="rounded-xl border border-slate-800/90 bg-[#10151F] p-6">
+      <div className="rounded-2xl border border-white/10 bg-[#110D1B]/85 backdrop-blur-md p-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -152,14 +152,14 @@ export function ProfileView({ user, history, onUserUpdated }: ProfileViewProps) 
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#0B0F17] p-4 min-w-[220px]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="rounded-xl border border-white/10 bg-[#08060D] p-4 min-w-[220px]">
+            <div className="flex items-center justify-between text-xs text-[#9B8FB5]">
               <span>Рейтинг ELO</span>
-              <span className="font-mono font-bold text-cyan-300">{user.brRating} ELO</span>
+              <span className="font-mono font-bold text-[#FB7185]">{user.brRating} ELO</span>
             </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-full bg-cyan-400 transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -278,7 +278,7 @@ export function ProfileView({ user, history, onUserUpdated }: ProfileViewProps) 
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-lg bg-cyan-500 px-5 py-2 text-xs font-black text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+                  className="rounded-lg bg-gradient-to-r from-[#9333EA] to-[#F43F5E] px-5 py-2 text-xs font-black text-white transition hover:brightness-110 disabled:opacity-50"
                 >
                   {saving ? "Сохранение..." : "Сохранить"}
                 </button>
@@ -312,7 +312,7 @@ export function ProfileView({ user, history, onUserUpdated }: ProfileViewProps) 
       </div>
 
       {/* Match History */}
-      <div className="rounded-xl border border-slate-800/90 bg-[#10151F] overflow-hidden">
+      <div className="rounded-2xl border border-white/10 bg-[#110D1B]/85 backdrop-blur-md overflow-hidden">
         <div className="border-b border-slate-800 px-6 py-4">
           <h3 className="text-base font-bold text-white">История матчей</h3>
         </div>

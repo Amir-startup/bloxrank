@@ -23,20 +23,20 @@ export function LeaderboardView({ currentUserId }: LeaderboardViewProps) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#111827] p-8 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-white/10 bg-[#110D1B]/85 backdrop-blur-md p-8 text-center text-sm text-[#9B8FB5]">
         Загрузка таблицы лидеров...
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#111827] overflow-hidden">
-      <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+    <div className="rounded-2xl border border-white/10 bg-[#110D1B]/85 backdrop-blur-md overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
         <div>
-          <h2 className="text-lg font-black text-white">Таблица лидеров BloxStrike</h2>
-          <p className="text-xs text-slate-400">Топ игроков по рейтингу ELO в текущем сезоне</p>
+          <h2 className="text-lg font-black text-[#F5F3FF]">Таблица лидеров BloxStrike</h2>
+          <p className="text-xs text-[#9B8FB5]">Топ игроков по рейтингу ELO в текущем сезоне</p>
         </div>
-        <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-bold text-cyan-300">
+        <span className="rounded-lg border border-[#F43F5E]/40 bg-gradient-to-r from-[#A855F7]/20 to-[#F43F5E]/20 px-3 py-1 text-xs font-bold text-[#FB7185]">
           Сезон 1
         </span>
       </div>
@@ -117,7 +117,7 @@ export function LeaderboardView({ currentUserId }: LeaderboardViewProps) {
                   <td className="px-6 py-3.5">
                     <TierBadge br={p.brRating} showName size="sm" />
                   </td>
-                  <td className="px-6 py-3.5 font-mono font-bold text-cyan-300">{p.brRating}</td>
+                  <td className="px-6 py-3.5 font-mono font-bold text-[#FB7185]">{p.brRating}</td>
                   <td className="px-6 py-3.5 text-slate-300">
                     {p.wins}W / {p.losses}L
                   </td>

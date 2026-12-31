@@ -60,13 +60,13 @@ export function MatchRoomView({
     sendAction({ action: "send_chat", message: msg });
   }
 
-  function renderTeamList(players: MatchPlayer[], teamName: string, accent: "cyan" | "rose") {
-    const borderColor = accent === "cyan" ? "border-cyan-500/30" : "border-rose-500/30";
-    const titleColor = accent === "cyan" ? "text-cyan-400" : "text-rose-400";
+  function renderTeamList(players: MatchPlayer[], teamName: string, accent: "purple" | "rose") {
+    const borderColor = accent === "purple" ? "border-purple-500/35" : "border-rose-500/35";
+    const titleColor = accent === "purple" ? "text-purple-400" : "text-rose-400";
 
     return (
-      <div className={`rounded-2xl border ${borderColor} bg-[#111827] p-4 space-y-3`}>
-        <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+      <div className={`rounded-2xl border ${borderColor} bg-[#110D1B]/90 p-4 space-y-3`}>
+        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <span className={`text-sm font-black uppercase tracking-wider ${titleColor}`}>
             {teamName}
           </span>
@@ -84,8 +84,8 @@ export function MatchRoomView({
                 key={p.id}
                 className={`flex items-center justify-between rounded-xl border p-2.5 ${
                   isMe
-                    ? "border-cyan-500/50 bg-cyan-500/10"
-                    : "border-slate-800/80 bg-[#0B0F17]"
+                    ? "border-purple-500/50 bg-purple-500/12"
+                    : "border-white/10 bg-[#08060D]"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -117,7 +117,7 @@ export function MatchRoomView({
                         </span>
                       )}
                       {isMe && (
-                        <span className="rounded bg-cyan-500/20 px-1 py-0.5 text-[9px] font-bold text-cyan-300">
+                        <span className="rounded bg-purple-500/20 px-1 py-0.5 text-[9px] font-bold text-purple-300">
                           ВЫ
                         </span>
                       )}
@@ -150,11 +150,11 @@ export function MatchRoomView({
   return (
     <div className="space-y-6">
       {/* Match Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#111827] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#110D1B]/90 px-6 py-4">
         <div className="flex items-center gap-4">
           <button
             onClick={onExitRoom}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10"
           >
             <ArrowLeftIcon className="w-3.5 h-3.5" />
             В лобби
@@ -162,7 +162,7 @@ export function MatchRoomView({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm font-black text-white">{match.id}</span>
-              <span className="rounded bg-cyan-500/15 px-2 py-0.5 text-[11px] font-bold text-cyan-300">
+              <span className="rounded bg-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-300">
                 {modeInfo.title}
               </span>
               <span className="text-xs text-slate-400">{match.region}</span>
@@ -179,7 +179,7 @@ export function MatchRoomView({
           <div className="flex items-center gap-4">
             <div className="text-right">
               <div className="font-mono text-2xl font-black text-white">
-                <span className="text-cyan-400">{match.scoreAlpha}</span> :{" "}
+                <span className="text-purple-400">{match.scoreAlpha}</span> :{" "}
                 <span className="text-rose-400">{match.scoreBravo}</span>
               </div>
               <div
@@ -209,7 +209,7 @@ export function MatchRoomView({
       {/* Main 3-Column Match Layout */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Team Alpha */}
-        <div className="lg:col-span-3">{renderTeamList(match.teamAlpha, "Team Alpha", "cyan")}</div>
+        <div className="lg:col-span-3">{renderTeamList(match.teamAlpha, "Team Alpha", "purple")}</div>
 
         {/* Center: Host Info / Map Veto / Server Connect / Chat */}
         <div className="lg:col-span-6 space-y-6">
@@ -241,12 +241,12 @@ export function MatchRoomView({
           )}
 
           {match.phase === "veto" && (
-            <div className="rounded-2xl border border-slate-800 bg-[#111827] p-5 space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#110D1B]/90 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-black uppercase tracking-wider text-white">
                   Выбор карты (Бан)
                 </h3>
-                <span className="text-xs font-semibold text-cyan-400">
+                <span className="text-xs font-semibold text-rose-400">
                   Осталось карт: {match.availableMaps.length}
                 </span>
               </div>
@@ -267,8 +267,8 @@ export function MatchRoomView({
                       onClick={() => sendAction({ action: "veto_ban", mapId: map.id })}
                       className={`relative overflow-hidden rounded-xl border p-3.5 text-left transition ${
                         isAvailable
-                          ? `border-slate-700 bg-gradient-to-br ${map.accent} hover:border-cyan-400`
-                          : "border-slate-800/60 bg-[#0B0F17] opacity-45 cursor-not-allowed"
+                          ? `border-white/15 bg-gradient-to-br ${map.accent} hover:border-rose-400`
+                          : "border-white/5 bg-[#08060D] opacity-45 cursor-not-allowed"
                       }`}
                     >
                       <div className="text-sm font-bold text-white">{map.name}</div>
@@ -286,10 +286,10 @@ export function MatchRoomView({
           )}
 
           {match.phase === "ready" && (
-            <div className="rounded-2xl border border-cyan-500/40 bg-[#111827] p-6 space-y-5">
+            <div className="rounded-2xl border border-purple-500/40 bg-[#110D1B]/90 p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
                     Карта определена
                   </span>
                   <h3 className="text-2xl font-black text-white">
@@ -306,10 +306,10 @@ export function MatchRoomView({
                 </a>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#0B0F17] p-4 flex items-center justify-between gap-3">
+              <div className="rounded-xl border border-white/10 bg-[#08060D] p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-[11px] text-slate-400">Код приватного сервера Roblox</div>
-                  <div className="font-mono text-sm font-bold text-cyan-300">
+                  <div className="font-mono text-sm font-bold text-purple-300">
                     {match.serverCode}
                   </div>
                 </div>
@@ -348,7 +348,7 @@ export function MatchRoomView({
                     type="button"
                     disabled={busy}
                     onClick={() => sendAction({ action: "finish_match", outcome: "random" })}
-                    className="rounded-xl border border-cyan-500/40 bg-cyan-500/15 py-2.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/25"
+                    className="rounded-xl border border-purple-500/40 bg-purple-500/15 py-2.5 text-xs font-bold text-purple-300 hover:bg-purple-500/25"
                   >
                     Случайный исход
                   </button>
@@ -358,7 +358,7 @@ export function MatchRoomView({
           )}
 
           {match.phase === "finished" && (
-            <div className="rounded-2xl border border-slate-800 bg-[#111827] p-6 text-center space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#110D1B]/90 p-6 text-center space-y-4">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Итоги матча • {selectedMapInfo?.name}
               </div>
@@ -371,7 +371,7 @@ export function MatchRoomView({
               <button
                 type="button"
                 onClick={onExitRoom}
-                className="rounded-xl bg-cyan-500 px-6 py-2.5 text-sm font-bold text-slate-950 hover:bg-cyan-400"
+                className="rounded-xl bg-gradient-to-r from-[#9333EA] to-[#F43F5E] px-6 py-2.5 text-sm font-bold text-white hover:brightness-110"
               >
                 Вернуться в матчмейкинг
               </button>
@@ -379,15 +379,15 @@ export function MatchRoomView({
           )}
 
           {/* Match Chat */}
-          <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 flex flex-col h-64">
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-800">
+          <div className="rounded-2xl border border-white/10 bg-[#110D1B]/90 p-4 flex flex-col h-64">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-2 border-b border-white/10">
               Чат комнаты
             </div>
             <div className="flex-1 overflow-y-auto py-3 space-y-2 text-xs">
               {match.chat.map((msg) => (
                 <div key={msg.id} className="leading-relaxed">
                   {msg.isSystem ? (
-                    <span className="text-cyan-400/90 font-medium">[Система] {msg.text}</span>
+                    <span className="text-purple-300 font-medium">[Система] {msg.text}</span>
                   ) : (
                     <span>
                       <strong className="text-white">{msg.sender}:</strong>{" "}
@@ -397,13 +397,13 @@ export function MatchRoomView({
                 </div>
               ))}
             </div>
-            <form onSubmit={handleSendChat} className="flex gap-2 pt-2 border-t border-slate-800">
+            <form onSubmit={handleSendChat} className="flex gap-2 pt-2 border-t border-white/10">
               <input
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Написать сообщение..."
-                className="flex-1 rounded-xl border border-slate-700 bg-[#0B0F17] px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-white/10 bg-[#08060D] px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-rose-500 focus:outline-none"
               />
               <button
                 type="submit"

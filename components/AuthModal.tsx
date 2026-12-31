@@ -130,9 +130,9 @@ export function AuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#111827]">
-        <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-smooth-in">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#110D1B] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div className="flex items-center gap-2.5">
             <BloxRankLogo className="h-7 w-7" />
             <span className="font-bold text-white">BloxRank • Roblox ID</span>
@@ -146,7 +146,7 @@ export function AuthModal({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 border-b border-slate-800 bg-[#0D131F] p-1">
+        <div className="grid grid-cols-2 border-b border-white/10 bg-[#08060D] p-1">
           <button
             type="button"
             onClick={() => {
@@ -155,8 +155,8 @@ export function AuthModal({
             }}
             className={`rounded-lg py-2 text-sm font-semibold transition ${
               tab === "register"
-                ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-gradient-to-r from-[#A855F7]/25 to-[#F43F5E]/20 text-[#F5F3FF] border border-[#A855F7]/40"
+                : "text-[#9B8FB5] hover:text-white"
             }`}
           >
             Регистрация (Roblox)
@@ -169,8 +169,8 @@ export function AuthModal({
             }}
             className={`rounded-lg py-2 text-sm font-semibold transition ${
               tab === "login"
-                ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-gradient-to-r from-[#A855F7]/25 to-[#F43F5E]/20 text-[#F5F3FF] border border-[#A855F7]/40"
+                : "text-[#9B8FB5] hover:text-white"
             }`}
           >
             Вход в аккаунт
@@ -228,7 +228,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-cyan-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+                className="w-full rounded-xl bg-gradient-to-r from-[#9333EA] to-[#F43F5E] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? "Вход..." : "Войти в BloxRank"}
               </button>
@@ -268,7 +268,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-cyan-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+                className="w-full rounded-xl bg-gradient-to-r from-[#9333EA] to-[#F43F5E] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? "Поиск в Roblox..." : "Найти профиль Roblox"}
               </button>
@@ -402,7 +402,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                className="w-full rounded-xl bg-gradient-to-r from-[#9333EA] to-[#F43F5E] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? "Создание аккаунта..." : "Завершить регистрацию (1000 ELO)"}
               </button>

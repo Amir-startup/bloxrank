@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090c12;
-  --foreground: #f1f5f9;
+  --background: #08060d;
+  --surface: #110d1b;
+  --elevated: #191229;
+  --primary: #a855f7;
+  --secondary: #f43f5e;
+  --foreground: #f5f3ff;
+  --muted: #9b8fb5;
+  --success: #10b981;
+  --gold: #ffca62;
 }
 
 @theme inline {
@@ -12,19 +19,20 @@
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }
 
+html,
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  background-image: linear-gradient(to bottom, rgba(34, 211, 238, 0.03), transparent 240px);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 @keyframes fadeSlideIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -32,7 +40,59 @@ body {
 }
 
 .animate-smooth-in {
-  animation: fadeSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sheenSweep {
+  0%,
+  78% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheenSweep 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes fogDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+}
+
+.animate-fog-slow {
+  animation: fogDrift 24s ease-in-out infinite;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  animation: radarSpin 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheen,
+  .animate-fog-slow,
+  .animate-radar-spin,
+  .animate-smooth-in {
+    animation: none !important;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -41,14 +101,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f1623;
+  background: #08060d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #243047;
+  background: #2b1e42;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #4c1d95;
 }
