@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "954ed439-e2a3-4f21-96af-730b7171674e",
+      "robloxId": 12135854702,
+      "robloxUsername": "peekq12345",
+      "robloxDisplayName": "peekq12345",
+      "avatarUrl": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F966730649F98C46D1D998C5DF35EC05-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "verifiedViaBio": false,
+      "hasPrivateServer": false,
+      "passwordHash": "6f8affb51a7c067da44b16c84f10402d:0b0f360a5f4f30127e44517c089150412a9762d604a2d49bf4311330a796f127ea6cc1d12944be5d52a65c0cab9df2f4ef29ce894ecf3329bf0ff14650fbaa4d",
+      "brRating": 1000,
+      "wins": 0,
+      "losses": 0,
+      "kills": 0,
+      "deaths": 0,
+      "winStreak": 0,
+      "region": "EU-East",
+      "createdAt": "2026-12-31T10:01:47.696Z"
+    },
+    {
+      "id": "65a2840d-e418-4964-b4e6-f88ea26fc0b7",
+      "robloxId": 11728492034,
+      "robloxUsername": "asdeath15",
+      "robloxDisplayName": "mQpeek",
+      "avatarUrl": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3E8F1FC2D91D6C053D662DC9AE67D540-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "verifiedViaBio": false,
+      "hasPrivateServer": false,
+      "passwordHash": "94c4b50a0750ec4b08b54b83e26062e4:9408ae560bd2cd9c164ce6a12580e909c183ae7c9b6801600ede44749c42eca1c38ccaaf4b471336140d1f1d2dd5489069732740173d9591e86c78aef04cb0b8",
+      "brRating": 1000,
+      "wins": 0,
+      "losses": 0,
+      "kills": 0,
+      "deaths": 0,
+      "winStreak": 0,
+      "region": "EU-East",
+      "createdAt": "2026-12-31T10:02:07.852Z"
+    }
+  ],
+  "matches": [],
+  "history": [],
+  "queue": [
+    {
+      "userId": "65a2840d-e418-4964-b4e6-f88ea26fc0b7",
+      "robloxId": 11728492034,
+      "username": "asdeath15",
+      "avatarUrl": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3E8F1FC2D91D6C053D662DC9AE67D540-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "brRating": 1000,
+      "hasPrivateServer": false,
+      "mode": "5v5_ranked",
+      "region": "EU-East",
+      "joinedAt": "2026-12-31T10:02:17.157Z"
+    }
+  ]
+}
